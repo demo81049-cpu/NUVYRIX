@@ -114,7 +114,17 @@ export function SiteFooter() {
           <p>
             © {year} {siteConfig.fullName}. All rights reserved.
           </p>
-          <p>{siteConfig.tagline}</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms of Service
+            </Link>
+            <Link href="/refund-policy" className="hover:text-white">
+              Refund &amp; Cancellation
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
