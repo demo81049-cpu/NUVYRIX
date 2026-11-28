@@ -11,8 +11,11 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const domain = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)]">
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+        <span className="absolute left-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur">
+          {project.category}
+        </span>
         <Image
           src={project.image}
           alt={project.imageAlt}
@@ -23,9 +26,6 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
         />
       </div>
       <div className="flex flex-1 flex-col gap-2.5 p-6 md:p-7">
-        <p className="text-[13px] font-semibold text-primary-strong">
-          {project.category}
-        </p>
         <h3 className="text-2xl font-semibold">{project.title}</h3>
         <p className="text-[15px] leading-relaxed text-muted-foreground">
           {project.summary}

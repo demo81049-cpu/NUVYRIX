@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Process } from "@/components/home/Process";
+import { WhyUs } from "@/components/home/WhyUs";
 import { Container } from "@/components/layout/Container";
 import { Faq } from "@/components/shared/Faq";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -91,6 +92,8 @@ export default function KolkataPage() {
           <ServicesGrid />
         </Container>
       </section>
+
+      <WhyUs />
 
       <Process />
 

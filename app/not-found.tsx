@@ -7,7 +7,7 @@ import { services } from "@/lib/site";
 export default function NotFound() {
   return (
     <>
-      <section className="bg-ink py-20 text-white md:py-28">
+      <section className="hero-backdrop bg-ink py-20 text-white md:py-28">
         <Container width="4xl" className="flex flex-col items-start gap-5">
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-sky-300">
             Error 404

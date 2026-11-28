@@ -19,7 +19,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="bg-ink pb-20 pt-14 text-white md:pb-24 md:pt-20">
+    <section className="hero-backdrop bg-ink pb-20 pt-14 text-white md:pb-24 md:pt-20">
       <Container width="7xl" className="flex flex-col gap-5">
         {breadcrumbs && (
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400">

@@ -47,10 +47,10 @@ export function SiteHeader() {
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "rounded-lg px-3.5 py-2 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "relative rounded-lg px-3.5 py-2 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:inset-x-3.5 after:-bottom-[15px] after:h-0.5 after:rounded-full after:transition-colors",
                 isActive(link.href)
-                  ? "font-semibold text-white"
-                  : "text-slate-300 hover:text-white",
+                  ? "font-semibold text-white after:bg-sky-400"
+                  : "text-slate-300 after:bg-transparent hover:text-white",
               )}
             >
               {link.label}

@@ -12,7 +12,7 @@ const promises = [
 
 export function Hero() {
   return (
-    <section className="bg-ink pb-24 pt-16 text-white md:pb-28 md:pt-24">
+    <section className="hero-backdrop bg-ink pb-24 pt-16 text-white md:pb-28 md:pt-24">
       <Container width="7xl">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
           <div className="flex flex-col gap-6">
@@ -68,9 +68,12 @@ export function Hero() {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group overflow-hidden rounded-2xl border border-white/10 bg-ink-2 transition-colors hover:border-sky-300/40 ${i % 2 === 1 ? "translate-y-6" : ""}`}
+                className={`group overflow-hidden rounded-2xl border border-white/10 bg-ink-2/90 shadow-[0_24px_60px_-30px_rgba(37,99,235,0.6)] backdrop-blur transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-sky-300/40 ${i % 2 === 1 ? "lg:relative lg:top-6" : ""}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+                    {project.category}
+                  </span>
                   <Image
                     src={project.image}
                     alt={project.imageAlt}

@@ -7,7 +7,7 @@ export function FinalCTA() {
   return (
     <section aria-labelledby="cta-title" className="py-20 md:py-28">
       <Container width="7xl">
-        <div className="grid items-center gap-10 rounded-3xl bg-ink px-6 py-12 text-white sm:px-10 md:px-12 md:py-16 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-center gap-10 hero-backdrop rounded-3xl bg-ink px-6 py-12 text-white sm:px-10 md:px-12 md:py-16 lg:grid-cols-[1.3fr_1fr]">
           <div data-reveal className="flex flex-col gap-3.5">
             <h2
               id="cta-title"

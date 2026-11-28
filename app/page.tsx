@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Hero } from "@/components/home/Hero";
 import { Process } from "@/components/home/Process";
+import { WhyUs } from "@/components/home/WhyUs";
 import { Container } from "@/components/layout/Container";
 import { Faq } from "@/components/shared/Faq";
 import { ProjectCard } from "@/components/shared/ProjectCard";
@@ -77,6 +78,8 @@ export default function HomePage() {
           <ServicesGrid />
         </Container>
       </section>
+
+      <WhyUs />
 
       <Process />
 

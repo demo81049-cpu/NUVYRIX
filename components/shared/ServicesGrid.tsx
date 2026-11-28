@@ -15,9 +15,9 @@ export function ServicesGrid() {
           <li key={service.slug}>
             <Link
               href={`/services/${service.slug}`}
-              className="group flex h-full flex-col gap-3.5 rounded-2xl border border-border bg-card p-7 transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-[0_16px_40px_-24px_rgba(37,99,235,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex h-full flex-col gap-3.5 rounded-2xl border border-border bg-card p-7 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_16px_40px_-24px_rgba(37,99,235,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary-strong">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary-strong transition-colors duration-200 group-hover:bg-primary group-hover:text-white">
                 <Icon size={24} strokeWidth={1.8} aria-hidden />
               </span>
               <h3 className="text-xl font-semibold">{service.title}</h3>
