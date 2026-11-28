@@ -1,77 +1,46 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 type ProjectCardProps = {
   project: Project;
-  index?: number;
-  variant?: "home" | "portfolio";
+  priority?: boolean;
 };
 
-export function ProjectCard({
-  project,
-  index = 0,
-  variant = "portfolio",
-}: ProjectCardProps) {
-  const isHome = variant === "home";
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
+  const domain = project.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <a
-      data-tilt
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "group relative block overflow-hidden border border-border/50 bg-card shadow-[0_4px_20px_-2px_rgba(2,132,199,0.12)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-10px_rgba(2,132,199,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2",
-        isHome && "hover:rotate-1",
-        index % 3 === 0 && "rounded-[2rem] rounded-tr-[4rem]",
-        index % 3 === 1 && "rounded-[2rem] rounded-bl-[5rem]",
-        index % 3 === 2 && "rounded-[2rem] rounded-tl-[4rem] rounded-br-[3rem]",
-      )}
-    >
-      <div
-        className={cn(
-          "relative overflow-hidden",
-          isHome ? "h-44" : "mx-4 mt-4 h-48 rounded-[1.5rem] border-4 border-white shadow-[0_4px_20px_-2px_rgba(2,132,199,0.15)]",
-          !isHome && (index % 2 === 0 ? "-rotate-2" : "rotate-2"),
-        )}
-      >
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, 33vw"
-        />
-        <div
-          className={cn(
-            "pointer-events-none absolute inset-0 bg-gradient-to-br opacity-30 mix-blend-multiply",
-            project.gradient,
-          )}
+          priority={priority}
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
-
-      <div className="p-7">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-            {project.category}
-          </p>
-          <ArrowUpRight
-            size={18}
-            className="shrink-0 text-secondary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </div>
-        <h3 className={cn("mt-2 font-bold", isHome ? "text-2xl" : "text-2xl")}>
-          {project.title}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      <div className="flex flex-1 flex-col gap-2.5 p-6 md:p-7">
+        <p className="text-[13px] font-semibold text-primary-strong">
+          {project.category}
+        </p>
+        <h3 className="text-2xl font-semibold">{project.title}</h3>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
-        <p className="mt-4 text-sm font-semibold text-secondary">
-          {project.outcome}
-        </p>
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-2 text-[15px] font-semibold text-primary-strong hover:underline"
+        >
+          Visit {domain}
+          <ArrowUpRight size={16} aria-hidden />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
       </div>
-    </a>
+    </article>
   );
 }

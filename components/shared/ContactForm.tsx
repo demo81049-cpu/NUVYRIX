@@ -50,10 +50,10 @@ export function ContactForm() {
 
   if (status.type === "success") {
     return (
-      <div className="relative overflow-hidden rounded-[2rem] border border-border/50 bg-card p-10 text-center shadow-[0_20px_50px_-20px_rgba(2,132,199,0.25)]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-sky-400/20 to-violet-500/20" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-10 text-center">
+        
         <div className="relative">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-violet-600 text-white">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white">
             <CheckCircle2 size={28} />
           </div>
           <h3 className="mt-5 text-2xl font-bold">Message sent</h3>
@@ -93,7 +93,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-[2rem] border border-border/50 bg-card p-8 shadow-[0_4px_20px_-2px_rgba(2,132,199,0.12)] md:p-10"
+      className="space-y-5 rounded-2xl border border-border bg-card p-6 md:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block space-y-2">
@@ -148,7 +148,7 @@ export function ContactForm() {
       {status.type === "error" && (
         <p
           role="alert"
-          className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+          className="rounded-xl bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
         >
           {status.message}{" "}
           <span className="mt-1 block font-normal">

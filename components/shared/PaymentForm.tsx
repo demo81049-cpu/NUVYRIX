@@ -212,13 +212,10 @@ export function PaymentForm() {
 
   if (status.type === "success") {
     return (
-      <div className="relative overflow-hidden rounded-[2rem] rounded-tr-[3.5rem] border border-border/50 bg-card shadow-[0_20px_50px_-20px_rgba(2,132,199,0.28)]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-br from-sky-400/25 via-blue-500/15 to-violet-500/25" />
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -left-8 top-20 h-32 w-32 rounded-full bg-sky-400/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card">
 
         <div className="relative p-8 text-center md:p-10">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-violet-600 text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,0.45)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white">
             <CheckCircle2 size={34} strokeWidth={2.25} />
           </div>
 
@@ -227,7 +224,7 @@ export function PaymentForm() {
             Confirmed
           </p>
 
-          <h3 className="mt-4 font-serif text-3xl font-bold tracking-tight md:text-4xl">
+          <h3 className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">
             Payment successful
           </h3>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">
@@ -242,13 +239,13 @@ export function PaymentForm() {
             .
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-border/60 bg-white/70 text-left shadow-inner backdrop-blur">
-            <div className="flex items-center justify-between gap-3 border-b border-border/50 bg-gradient-to-r from-sky-50 to-violet-50 px-5 py-4">
+          <div className="mt-8 overflow-hidden rounded-xl border border-border bg-white text-left">
+            <div className="flex items-center justify-between gap-3 border-b border-border/50 bg-muted/60 px-5 py-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
                   Amount paid
                 </p>
-                <p className="mt-1 font-serif text-3xl font-bold brand-gradient-text">
+                <p className="mt-1 font-display text-3xl font-bold text-foreground">
                   {status.amountLabel}
                 </p>
               </div>
@@ -361,9 +358,9 @@ export function PaymentForm() {
       />
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-[2rem] border border-border/50 bg-card p-8 shadow-[0_4px_20px_-2px_rgba(2,132,199,0.12)] md:p-10"
+        className="space-y-5 rounded-2xl border border-border bg-card p-6 md:p-8"
       >
-        <div className="flex items-start gap-3 rounded-[1.5rem] bg-primary/5 p-4 text-sm text-foreground/80">
+        <div className="flex items-start gap-3 rounded-xl bg-primary-soft p-4 text-sm text-foreground/80">
           <ShieldCheck className="mt-0.5 shrink-0 text-primary" size={20} />
           <p>
             Secure Razorpay checkout. After payment we verify the signature,

@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f9fc;
-  --foreground: #0f172a;
-  --primary: #0369a1;
-  --primary-foreground: #f0f9ff;
+  --background: #f6f8fb;
+  --foreground: #0b1220;
+  --ink: #05070d;
+  --ink-2: #0e1424;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eff4ff;
   --secondary: #7c3aed;
-  --secondary-foreground: #ffffff;
-  --accent: #e0e7ff;
-  --accent-foreground: #312e81;
   --muted: #eef2f7;
-  --muted-foreground: #64748b;
-  --border: #cbd5e1;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --card: #ffffff;
+  --ring: #2563eb;
   --destructive: #dc2626;
-  --card: #fefefe;
-  --ring: #0369a1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --color-destructive: var(--destructive);
   --color-card: var(--card);
   --color-ring: var(--ring);
-  --font-sans: var(--font-nunito);
-  --font-serif: var(--font-fraunces);
-  --shadow-soft: 0 4px 20px -2px rgba(2, 132, 199, 0.15);
-  --shadow-float: 0 10px 40px -10px rgba(124, 58, 237, 0.2);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-serif: var(--font-heading);
 }
 
 @layer base {
@@ -55,191 +56,29 @@
   h2,
   h3,
   h4 {
-    @apply font-serif font-semibold tracking-tight text-foreground;
+    @apply font-display font-semibold tracking-tight text-foreground;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.18);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-/* Paper grain — fixed overlay */
-.grain::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-}
-
+/* Used by the scroll progress bar */
 .brand-gradient {
-  background-image: linear-gradient(
-    120deg,
-    #38bdf8 0%,
-    #2563eb 45%,
-    #7c3aed 100%
-  );
-}
-
-.brand-gradient-text {
-  background-image: linear-gradient(
-    120deg,
-    #38bdf8 0%,
-    #2563eb 45%,
-    #7c3aed 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes blob-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(12px, -18px) scale(1.04);
-  }
-  66% {
-    transform: translate(-10px, 10px) scale(0.97);
-  }
-}
-
-.animate-blob-drift {
-  animation: blob-drift 14s ease-in-out infinite;
-}
-
-.animate-blob-drift-slow {
-  animation: blob-drift 20s ease-in-out infinite reverse;
-}
-
-.organic-mask {
-  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-}
-
-::selection {
-  background: rgba(2, 132, 199, 0.2);
-}
-
-/* Subtle dotted grid used behind heroes */
-.bg-dot-grid {
-  background-image: radial-gradient(
-    rgba(15, 23, 42, 0.09) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background-image: linear-gradient(90deg, #38bdf8, #2563eb, #7c3aed);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-blob-drift,
-  .animate-blob-drift-slow {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
-  }
-}
-
-.bg-dot-grid-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
-}
-
-.hero-gradient-text {
-  background-image: linear-gradient(110deg, #7dd3fc 0%, #60a5fa 40%, #a78bfa 75%, #7dd3fc 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes gradient-pan {
-  to {
-    background-position: 200% center;
-  }
-}
-
-/* Cursor spotlight on tilt cards (position set from GsapEffects) */
-[data-tilt]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(56, 189, 248, 0.14),
-    rgba(124, 58, 237, 0.06) 40%,
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-[data-tilt]:hover::after {
-  opacity: 1;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-.group\/marquee:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-gradient-text,
-  .animate-marquee {
-    animation: none;
-  }
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 28s linear infinite;
-}
-
-.animate-spin-slower {
-  animation: spin-slow 44s linear infinite reverse;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow,
-  .animate-spin-slower {
-    animation: none;
   }
 }

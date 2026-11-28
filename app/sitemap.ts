@@ -1,19 +1,27 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site";
+import { services, siteConfig } from "@/lib/site";
 
 const publicPages = [
   { path: "/", priority: 1 },
+  { path: "/services", priority: 0.9 },
   { path: "/kolkata-web-development", priority: 0.9 },
-  { path: "/services", priority: 0.8 },
   { path: "/portfolio", priority: 0.8 },
   { path: "/about", priority: 0.6 },
   { path: "/contact", priority: 0.7 },
-] as const;
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPages.map(({ path, priority }) => ({
+  const lastModified = new Date();
+  return [
+    ...publicPages,
+    ...services.map((service) => ({
+      path: `/services/${service.slug}`,
+      priority: 0.8,
+    })),
+  ].map(({ path, priority }) => ({
     url: new URL(path, siteConfig.url).toString(),
-    changeFrequency: "monthly",
+    lastModified,
+    changeFrequency: "monthly" as const,
     priority,
   }));
 }

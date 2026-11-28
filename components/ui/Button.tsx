@@ -3,19 +3,20 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(37,99,235,0.55)] hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.65)] hover:brightness-110",
+    "bg-primary text-primary-foreground shadow-[0_8px_24px_-12px_rgba(37,99,235,0.7)] hover:bg-primary-strong",
   outline:
-    "border-2 border-secondary bg-transparent text-secondary hover:bg-secondary/10",
-  ghost: "bg-transparent text-primary hover:bg-primary/10",
-  secondary:
-    "bg-secondary text-secondary-foreground shadow-[0_4px_20px_-2px_rgba(124,58,237,0.2)] hover:shadow-[0_6px_24px_-4px_rgba(124,58,237,0.3)]",
-  white: "bg-white text-foreground shadow-soft hover:bg-white/90",
+    "border border-border bg-white text-foreground hover:border-primary/50 hover:text-primary-strong",
+  ghost: "bg-transparent text-primary-strong hover:bg-primary-soft",
+  secondary: "bg-ink text-white hover:bg-ink-2",
+  white: "bg-white text-ink hover:bg-slate-100",
+  "outline-dark":
+    "border border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/5",
 } as const;
 
 const sizes = {
-  sm: "h-10 px-6 text-sm",
-  md: "h-12 px-8 text-base",
-  lg: "h-14 px-10 text-lg",
+  sm: "min-h-10 px-4 text-sm",
+  md: "min-h-12 px-5 text-[15px]",
+  lg: "min-h-12 px-6 text-base",
 } as const;
 
 function isExternalHref(href: string) {
@@ -52,7 +53,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,
@@ -67,11 +68,8 @@ export function Button({
       return (
         <a
           href={href}
-          data-magnetic
           className={classes}
-          {...(isWeb
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
+          {...(isWeb ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           {...rest}
         >
           {children}
@@ -80,7 +78,7 @@ export function Button({
     }
 
     return (
-      <Link href={href} className={classes} data-magnetic {...rest}>
+      <Link href={href} className={classes} {...rest}>
         {children}
       </Link>
     );
@@ -88,7 +86,11 @@ export function Button({
 
   const buttonProps = props as React.ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button type={buttonProps.type ?? "button"} className={classes} data-magnetic {...buttonProps}>
+    <button
+      type={buttonProps.type ?? "button"}
+      className={classes}
+      {...buttonProps}
+    >
       {children}
     </button>
   );

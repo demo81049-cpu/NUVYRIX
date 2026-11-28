@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { DarkHero } from "@/components/shared/DarkHero";
+
+type Crumb = { href?: string; label: string };
 
 type PageHeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
-  /** Optional words appended to the title in the brand gradient. */
-  highlight?: string;
+  breadcrumbs?: Crumb[];
   children?: React.ReactNode;
 };
 
@@ -14,43 +15,60 @@ export function PageHero({
   eyebrow,
   title,
   description,
-  highlight,
+  breadcrumbs,
   children,
 }: PageHeroProps) {
   return (
-    <DarkHero>
-      <Container width="4xl" className="text-center">
-        <p
-          data-hero-item
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-sky-200 backdrop-blur-md"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_10px_2px_rgba(125,211,252,0.7)]" />
-          {eyebrow}
-        </p>
+    <section className="bg-ink pb-20 pt-14 text-white md:pb-24 md:pt-20">
+      <Container width="7xl" className="flex flex-col gap-5">
+        {breadcrumbs && (
+          <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="hover:text-white">
+                  Home
+                </Link>
+              </li>
+              {breadcrumbs.map((crumb) => (
+                <li key={crumb.label} className="flex items-center gap-2">
+                  <span aria-hidden>/</span>
+                  {crumb.href ? (
+                    <Link href={crumb.href} className="hover:text-white">
+                      {crumb.label}
+                    </Link>
+                  ) : (
+                    <span aria-current="page" className="text-slate-200">
+                      {crumb.label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && (
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-sky-300">
+            {eyebrow}
+          </p>
+        )}
         <h1
           data-hero-item="lcp"
-          className="mt-6 text-balance text-4xl leading-[1.08] text-white drop-shadow-[0_4px_30px_rgba(5,7,13,0.8)] md:text-6xl"
+          className="max-w-4xl text-balance text-4xl font-bold leading-[1.1] text-white md:text-[52px]"
         >
           {title}
-          {highlight && (
-            <>
-              {" "}
-              <span className="hero-gradient-text">{highlight}</span>
-            </>
-          )}
         </h1>
         <p
           data-hero-item="lcp"
-          className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/70"
+          className="max-w-3xl text-pretty text-lg leading-relaxed text-slate-300 md:text-[19px]"
         >
           {description}
         </p>
         {children && (
-          <div data-hero-item className="mt-9">
+          <div data-hero-item className="pt-2">
             {children}
           </div>
         )}
       </Container>
-    </DarkHero>
+    </section>
   );
 }

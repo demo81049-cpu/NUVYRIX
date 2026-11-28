@@ -1,97 +1,103 @@
-import { Mail, MessageSquare, Phone } from "lucide-react";
-import { PageHero } from "@/components/shared/PageHero";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/shared/ContactForm";
+import { PageHero } from "@/components/shared/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/layout/Section";
-import { siteConfig } from "@/lib/site";
 import { createPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "Contact",
+  title: "Contact — Get a Free Project Estimate",
   description:
-    "Contact NUVYRIX TECHNOLOGIES about website development, mobile apps, or product design for your business in Kolkata or West Bengal.",
+    "Contact NUVYRIX TECHNOLOGIES in Kolkata for a free estimate on a web application, CRM dashboard, mobile app, e-commerce store or business website.",
   path: "/contact",
 });
+
+const channels = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+  },
+  {
+    icon: Phone,
+    label: "Phone / WhatsApp",
+    value: siteConfig.phoneDisplay,
+    href: siteConfig.phoneHref,
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: `${siteConfig.city}, ${siteConfig.region}, ${siteConfig.country}`,
+  },
+  {
+    icon: Clock,
+    label: "Typical reply",
+    value: "Within 1–2 business days",
+  },
+];
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Tell us what"
-        highlight="you’re building"
-        description="Share a few details and we’ll reply with next steps. Prefer email, call, or WhatsApp? Reach us anytime."
+        breadcrumbs={[{ label: "Contact" }]}
+        title="Tell us what you're building"
+        description="Share a few details and we'll reply with next steps and a free estimate. Prefer email, a call or WhatsApp? Reach us anytime."
       />
 
-      <Section width="6xl" className="pt-4 md:pt-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div data-reveal-left>
-            <h2 className="text-3xl">Let’s talk</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Websites, mobile apps, redesigns, or ongoing support—if it helps
-              you build, launch, and grow, we’re interested.
+      <section className="py-20 md:py-24">
+        <Container width="7xl" className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div data-reveal className="flex flex-col gap-6">
+            <h2 className="text-3xl font-bold">Talk to our team</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Web applications, CRMs and dashboards, mobile apps, online stores,
+              websites or ongoing support — tell us the problem and we&apos;ll
+              suggest the simplest software that solves it.
             </p>
-
-            <div data-stagger className="mt-10 space-y-5">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="group flex items-center gap-4 rounded-[1.5rem] border border-border/50 bg-card p-5 shadow-[0_4px_20px_-2px_rgba(2,132,199,0.1)] transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                  <Mail size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted-foreground">
-                    Email
-                  </span>
-                  <span className="font-bold text-foreground">
-                    {siteConfig.email}
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={siteConfig.phoneHref}
-                className="group flex items-center gap-4 rounded-[1.5rem] border border-border/50 bg-card p-5 shadow-[0_4px_20px_-2px_rgba(2,132,199,0.1)] transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary transition-colors group-hover:bg-secondary group-hover:text-white">
-                  <Phone size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted-foreground">
-                    Phone / WhatsApp
-                  </span>
-                  <span className="font-bold text-foreground">
-                    {siteConfig.phoneDisplay}
-                  </span>
-                </span>
-              </a>
-
-              <div className="flex items-center gap-4 rounded-[1.5rem] border border-border/50 bg-card p-5 shadow-[0_4px_20px_-2px_rgba(2,132,199,0.1)]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-                  <MessageSquare size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-muted-foreground">
-                    Typical reply
-                  </span>
-                  <span className="font-bold text-foreground">
-                    Within 1–2 business days
-                  </span>
-                </span>
-              </div>
-
-              <Button href={siteConfig.whatsappHref} variant="secondary" size="lg" className="w-full sm:w-auto">
-                Chat on WhatsApp
-              </Button>
-            </div>
+            <ul className="flex flex-col gap-3">
+              {channels.map((channel) => {
+                const Icon = channel.icon;
+                const body = (
+                  <>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-strong">
+                      <Icon size={20} aria-hidden />
+                    </span>
+                    <span className="flex flex-col">
+                      <span className="text-sm text-muted-foreground">{channel.label}</span>
+                      <span className="font-semibold text-foreground">{channel.value}</span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={channel.label}>
+                    {channel.href ? (
+                      <a
+                        href={channel.href}
+                        className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
+                        {body}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <Button href={siteConfig.whatsappHref} variant="secondary" size="lg" className="self-start">
+              Chat on WhatsApp
+            </Button>
           </div>
 
-          <div data-reveal-right>
+          <div data-reveal>
             <ContactForm />
           </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }

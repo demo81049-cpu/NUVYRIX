@@ -1,94 +1,128 @@
-import { ArrowRight, Check } from "lucide-react";
-import { PageHero } from "@/components/shared/PageHero";
-import { FinalCTA } from "@/components/home/FinalCTA";
-import { Blob } from "@/components/ui/Blob";
-import { Card } from "@/components/ui/Card";
-import { Section } from "@/components/layout/Section";
-import { services } from "@/lib/site";
-import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { FinalCTA } from "@/components/home/FinalCTA";
+import { Container } from "@/components/layout/Container";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { PageHero } from "@/components/shared/PageHero";
+import { Button } from "@/components/ui/Button";
+import { createPageMetadata } from "@/lib/seo";
+import { services, siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "Web & App Development Services",
+  title: "Software Development Services in Kolkata",
   description:
-    "Website development, mobile apps, UI/UX design, and launch support for businesses in Kolkata and across West Bengal from NUVYRIX TECHNOLOGIES.",
+    "Web application development, CRM and admin dashboards, Android and iOS mobile apps, e-commerce, business websites, UI/UX design, integrations, hosting and support — by NUVYRIX in Kolkata.",
   path: "/services",
 });
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="Web, app &"
-        highlight="product development"
-        description="Whether you’re launching a marketing site or a full product, we cover design, engineering, and the growth that comes after."
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "NUVYRIX software development services",
+          itemListElement: services.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `${siteConfig.url}/services/${service.slug}`,
+            name: service.title,
+          })),
+        }}
       />
 
-      <Section width="7xl" className="pt-8 md:pt-12">
-        <Blob
-          shapeIndex={1}
-          className="left-10 top-40 h-72 w-72 opacity-50"
-          tone="mixed"
-        />
-        <div data-stagger className="grid gap-8 md:grid-cols-2">
-          {services.map((service, i) => {
+      <PageHero
+        breadcrumbs={[{ label: "Services" }]}
+        title="Software development services in Kolkata"
+        description="Web applications, CRM and admin dashboards, mobile apps, e-commerce and business websites — planned, designed, built and supported by one team."
+      >
+        <ul className="flex flex-wrap gap-2.5">
+          {services.map((service) => (
+            <li key={service.slug}>
+              <a
+                href={`#${service.slug}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-4 text-sm text-slate-200 transition-colors hover:border-white/50 hover:text-white"
+              >
+                {service.shortTitle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      <section className="py-20 md:py-24">
+        <Container width="7xl" className="flex flex-col gap-7">
+          {services.map((service) => {
             const Icon = service.icon;
             return (
-              <Card
-                key={service.title}
-                interactive
-                radiusIndex={i}
-                className="group"
+              <article
+                key={service.slug}
+                id={service.slug}
+                data-reveal
+                className="grid scroll-mt-24 gap-10 rounded-[20px] border border-border bg-card p-7 md:p-10 lg:grid-cols-2"
               >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute right-8 top-6 font-serif text-6xl font-bold text-foreground/[0.06] transition-colors duration-500 group-hover:text-primary/15"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="brand-gradient flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-[0_10px_30px_-8px_rgba(37,99,235,0.6)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                  <Icon size={26} />
+                <div className="flex flex-col gap-3.5">
+                  <span className="flex h-13 w-13 items-center justify-center rounded-[14px] bg-primary-soft text-primary-strong">
+                    <Icon size={26} strokeWidth={1.8} aria-hidden />
+                  </span>
+                  <h2 className="text-[28px] font-bold leading-tight md:text-3xl">
+                    {service.title}
+                  </h2>
+                  <p className="text-[17px] leading-relaxed text-muted-foreground">
+                    {service.intro}
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <Button href={`/services/${service.slug}`}>
+                      Learn more
+                      <ArrowRight size={16} aria-hidden />
+                    </Button>
+                    <Button href="/contact" variant="outline">
+                      Get an estimate
+                    </Button>
+                  </div>
                 </div>
-                <h2 className="mt-6 text-2xl font-bold">{service.title}</h2>
-                <p className="mt-3 leading-relaxed text-muted-foreground">
-                  {service.description}
-                </p>
-                <ul className="mt-6 space-y-3 border-t border-border/60 pt-6">
-                  {service.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 text-sm text-foreground/80"
-                    >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Check size={13} strokeWidth={3} />
-                      </span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-primary-strong">
+                      What we build
+                    </h3>
+                    <ul className="flex flex-col gap-2.5">
+                      {service.builds.map((item) => (
+                        <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-slate-800">
+                          <Check size={18} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-primary-strong" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-primary-strong">
+                      You get
+                    </h3>
+                    <ul className="flex flex-col gap-2.5">
+                      {service.deliverables.map((item) => (
+                        <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-slate-800">
+                          <Check size={18} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-secondary" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
             );
           })}
-        </div>
-      </Section>
 
-      <Section tone="muted" width="5xl" className="text-center">
-        <h2 className="text-3xl md:text-4xl">
-          Looking for a web developer in Kolkata?
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl leading-7 text-muted-foreground">
-          Explore how NUVYRIX works with businesses in Kolkata and across West
-          Bengal on websites, apps, and digital products.
-        </p>
-        <Link
-          href="/kolkata-web-development"
-          className="mt-6 inline-flex items-center gap-2 font-bold text-primary hover:gap-3"
-        >
-          Web and app development in Kolkata
-          <ArrowRight size={18} />
-        </Link>
-      </Section>
+          <p className="pt-4 text-center text-muted-foreground">
+            Not sure which service you need?{" "}
+            <Link href="/contact" className="font-semibold text-primary-strong hover:underline">
+              Describe the problem
+            </Link>{" "}
+            and we&apos;ll recommend the simplest solution.
+          </p>
+        </Container>
+      </section>
 
       <FinalCTA />
     </>
